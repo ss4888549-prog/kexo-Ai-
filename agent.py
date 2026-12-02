@@ -30,7 +30,7 @@ If product-specific details are missing, use placeholders like [PRODUCT NAME] an
 Keep the output actionable and avoid generic advice.
 '''
 
-url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
 response = requests.post(
     url,
     params={"key": API_KEY},
