@@ -1,0 +1,33 @@
+name: KEXO Daily Marketing Agent
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  create-plan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate KEXO content plan
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python agent.py
+      - name: Save content plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: kexo-daily-plan
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
